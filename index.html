@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+      <header class="site-header">
+    <div class="container">
+      <a href="#" id="homeLink" class="brand">📰 Blog Posts</a>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <div id="status" class="loading">Loading data…</div>
+
+    <section id="feedControls" class="panel" hidden>
+      <h2 class="section-title">Create new post</h2>
+
+      <form id="createForm" class="form">
+        <div class="row">
+          <label class="field field-grow">
+            <span class="label">Title</span>
+            <input id="newTitle" type="text" placeholder="Post title" required maxlength="120" />
+          </label>
+
+          <label class="field field-mid">
+            <span class="label">Author</span>
+            <select id="newAuthor" required></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="label">Body</span>
+          <textarea id="newBody" placeholder="Write your post…" required></textarea>
+        </label>
+
+        <div class="row row-actions">
+          <button type="submit">Add post</button>
+          <span class="muted hint">Added locally (no server save).</span>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="row">
+          <label class="field field-grow">
+            <span class="label">Search</span>
+            <input id="searchInput" type="search" placeholder="Search by title or body…" />
+          </label>
+
+          <label class="field field-mid">
+            <span class="label">Filter by author</span>
+            <select id="authorFilter"></select>
+          </label>
+
+          <button type="button" id="resetFilter" class="secondary">Reset filter</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="feedView" class="posts" hidden></section>
+
+    <section id="postView" class="panel detail" hidden></section>
+  </main>
+</body>
+<script src="scripts/script.js"></script>
+</html>
